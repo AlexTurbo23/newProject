@@ -88,7 +88,17 @@ BASE_URL=https://demo.playwright.dev/todomvc/#/
 
 ## Test Reports
 
-### Allure report (detailed, interactive)
+### Allure report — GitHub Pages (live, auto-published)
+
+After every push to `main`/`master` the report is automatically deployed to:
+
+```
+https://alexturbo23.github.io/newProject/
+```
+
+> **One-time setup required:** go to `Settings → Pages → Source` and select **GitHub Actions**.
+
+### Allure report (local)
 
 ```bash
 npm run test:report
