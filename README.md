@@ -73,8 +73,8 @@ Automated end-to-end test suite for the [TodoMVC](https://demo.playwright.dev/to
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/AlexTurbo23/newProject.git
-cd newProject
+git clone https://github.com/AlexTurbo23/todomvc.git
+cd todomvc
 ```
 
 ### 2. Install dependencies
@@ -172,7 +172,7 @@ Running 8 tests using 4 workers
 After every push to `main`/`master` the Allure report is automatically deployed to:
 
 ```
-https://alexturbo23.github.io/newProject/
+https://alexturbo23.github.io/todomvc/
 ```
 
 > **One-time setup:** `Settings → Pages → Source → GitHub Actions`

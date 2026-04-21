@@ -41,7 +41,7 @@ jobs:
       - name: Download previous Allure history (for trend charts)
         run: |
           mkdir -p allure-results/history
-          BASE="https://alexturbo23.github.io/newProject/history"
+          BASE="https://alexturbo23.github.io/todomvc/history"
           for file in history.json history-trend.json categories-trend.json duration-trend.json retry-trend.json; do
             curl -sf "$BASE/$file" -o "allure-results/history/$file" || true
           done
