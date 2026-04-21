@@ -38,6 +38,15 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
 
+      - name: Download previous Allure history (for trend charts)
+        run: |
+          mkdir -p allure-results/history
+          BASE="https://alexturbo23.github.io/newProject/history"
+          for file in history.json history-trend.json categories-trend.json duration-trend.json retry-trend.json; do
+            curl -sf "$BASE/$file" -o "allure-results/history/$file" || true
+          done
+        continue-on-error: true
+
       - name: Run ESLint
         run: npm run lint
 
@@ -46,6 +55,24 @@ jobs:
         env:
           CI: true
           BASE_URL: ${{ vars.BASE_URL || 'https://demo.playwright.dev/todomvc/#/' }}
+
+      - name: Create Allure environment.properties
+        if: always()
+        run: |
+          mkdir -p allure-results
+          echo "Base.URL=${{ vars.BASE_URL || 'https://demo.playwright.dev/todomvc/#/' }}" >> allure-results/environment.properties
+          echo "Browser=Chromium" >> allure-results/environment.properties
+          echo "Node.js=$(node --version)" >> allure-results/environment.properties
+          echo "npm=$(npm --version)" >> allure-results/environment.properties
+          echo "OS=${{ runner.os }}" >> allure-results/environment.properties
+          echo "Branch=${{ github.ref_name }}" >> allure-results/environment.properties
+          echo "Triggered.by=${{ github.actor }}" >> allure-results/environment.properties
+          echo "Commit.SHA=${{ github.sha }}" >> allure-results/environment.properties
+          echo "Run.ID=${{ github.run_id }}" >> allure-results/environment.properties
+
+      - name: Copy Allure categories
+        if: always()
+        run: cp allure/categories.json allure-results/categories.json
 
       - name: Generate Allure report
         if: always()

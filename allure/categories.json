@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Product defects",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*AssertionError.*|.*Expected.*|.*toHaveCount.*|.*toContainText.*|.*toHaveClass.*"
+  },
+  {
+    "name": "Test infrastructure issues",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*TimeoutError.*|.*net::ERR.*|.*Navigation.*"
+  },
+  {
+    "name": "Ignored / Skipped tests",
+    "matchedStatuses": ["skipped"]
+  }
+]
